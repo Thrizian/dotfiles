@@ -1,0 +1,46 @@
+zstyle :compinstall filename "${ZDOTDIR:-$HOME}/.zshrc"
+
+export LANG=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
+export PYTHON=/opt/homebrew/bin/python3
+
+autoload -Uz compinit
+compinit
+
+if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
+  source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
+fi
+
+autoload -U promptinit; promptinit
+
+PURE_PROMPT_SYMBOL=$
+
+export PATH="/Users/danny/bin:/Users/danny/Development/lico/remote-console-tools/bin:$PATH"
+
+cdpath=/Users/danny/Development
+
+alias clear-hsts="sudo killall nsurlstoraged ; \rm -f ~/Library/Cookies/HSTS.plist ; launchctl start /System/Library/LaunchAgents/com.apple.nsurlstoraged.plist"
+alias ls "eza -lh --group-directories-first --icons=auto"
+alias lsa "ls -a"
+alias lt "eza --tree --level=2 --long --icons --git"
+alias lta "lt -a"
+alias ff "fzf --preview 'bat --style=numbers --color=always {}'"
+
+git-rebase-from-master-base() {
+  base=$(git merge-base HEAD master)
+
+  if [ -z "$base" ]; then
+    echo "No common base found with master."
+    return 1
+  fi
+
+  git rebase -i "$base"
+}
+. $(brew --prefix asdf)/libexec/asdf.sh
+export PATH="/opt/homebrew/opt/imagemagick@6/bin:$PATH"
+
+# Increase open file limit for local dev/test tooling (Selenium, etc.)
+ulimit -n 4096
+export HEADLESS=false
+export HEADLESS=false
+export PATH="$HOME/.local/bin:$PATH"
